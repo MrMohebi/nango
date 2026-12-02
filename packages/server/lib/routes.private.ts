@@ -339,7 +339,7 @@ web.route('/environment/webhook-signing-key/rotate').post(
     postRotateWebhookSigningKey
 );
 
-web.route('/environment/hmac').get(webAuth, environmentController.getHmacDigest.bind(environmentController));
+web.route('/environment/hmac').get(webAuth, can('environment:connections:update'), environmentController.getHmacDigest.bind(environmentController));
 web.route('/environment/admin-auth').get(webAuth, can('environment:settings:update'), environmentController.getAdminAuthInfo.bind(environmentController));
 
 // Connect
